@@ -17,7 +17,7 @@ Open http://localhost:8000. Static HTML, CSS and vanilla JavaScript; no build st
 - `script.js` — preview tabs and switches, navigation, scroll reveals and pause sequence
 - `theme.js` — shared light/dark preference, with a local daytime default
 - `suggest.html`, `suggest.js` — existing feature suggestion form
-- `goodbye.html` — uninstall page
+- `goodbye.html`, `goodbye.js` — uninstall page with one-tap reasons, sent to the suggestion box's Formspree form with the version and days installed that the extension puts in the address
 - `assets/north-mark.svg`, `assets/north-symbols.svg` — compass mark and UI symbols
 - `assets/og-image.png` — branded social preview
 - `assets/fonts/` — locally hosted DM Sans and Instrument Serif, with OFL licenses

@@ -21,6 +21,9 @@
         (s === "light" || s === "dark") ? s : (h >= 19 || h < 7 ? "dark" : "light");
     })();
   </script>
+  <!-- Same Formspree form as the suggestion box: reasons arrive by email,
+       tagged "why i uninstalled". -->
+  <script>window.FORMSPREE_ID = "mwvjwbwp";</script>
   <link rel="stylesheet" href="styles.css">
   <style>
     .goodbye {
@@ -52,6 +55,24 @@
     }
     .goodbye .open-list li { color: var(--text-dim); margin: 8px 0; }
     .goodbye .actions { display: flex; flex-direction: column; gap: 12px; align-items: center; margin-top: 30px; }
+    /* One-tap reasons: the tap is the answer, typing is optional. */
+    .why { max-width: 460px; margin: 34px auto 0; text-align: left; }
+    .why h2 { font-size: 20px; text-align: center; margin: 0 0 14px; }
+    .reasons { display: grid; gap: 8px; }
+    .reason { width: 100%; text-align: left; font: inherit; font-size: 14.5px; color: var(--text);
+      background: var(--bg-elev); border: 1px solid var(--line); border-radius: 10px;
+      padding: 13px 16px; cursor: pointer; transition: border-color .2s, background .2s; }
+    .reason:hover, .reason:focus-visible { border-color: var(--pine); }
+    .reason[aria-pressed="true"] { border-color: var(--pine); background: var(--bg-inset); font-weight: 600; }
+    .reason:disabled { cursor: default; }
+    .why textarea { width: 100%; margin-top: 14px; min-height: 96px; font: inherit; font-size: 14.5px;
+      color: var(--text); background: var(--bg-inset); border: 1px solid var(--line);
+      border-radius: 10px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
+    .why .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
+    .why .status { font-size: 13px; color: var(--text-dim); }
+    .why .status.err { color: #b0442f; }
+    .hidden { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -67,13 +88,34 @@
       <li>Your schedules, budgets and keywords went with it.</li>
     </ul>
 
-    <p class="lede" style="margin:0 auto">If something did not work for you, your feedback helps make North better. And if you ever want to come back, it will be here.</p>
+    <section class="why" aria-labelledby="why-title">
+      <h2 id="why-title">What made you leave?</h2>
+      <div class="reasons" id="reasons">
+        <button class="reason" type="button" aria-pressed="false" data-reason="blocked something i needed">It blocked something I needed</button>
+        <button class="reason" type="button" aria-pressed="false" data-reason="too hard to change settings">Changing settings was too much hassle</button>
+        <button class="reason" type="button" aria-pressed="false" data-reason="didn't seem to work">It didn't seem to block anything</button>
+        <button class="reason" type="button" aria-pressed="false" data-reason="not sure how to use it">I wasn't sure how to use it</button>
+        <button class="reason" type="button" aria-pressed="false" data-reason="switched to another blocker">I'm using a different blocker</button>
+        <button class="reason" type="button" aria-pressed="false" data-reason="got what i needed">It did its job; I don't need it now</button>
+        <button class="reason" type="button" aria-pressed="false" data-reason="something else">Something else</button>
+      </div>
+      <form id="why-more" class="hidden">
+        <label class="sr-only" for="why-note">Anything to add</label>
+        <textarea id="why-note" maxlength="1000" placeholder="Anything to add? What happened, or what would have made you stay. Optional."></textarea>
+        <div class="row">
+          <span class="status" id="why-status" role="status" aria-live="polite"></span>
+          <button class="btn primary" type="submit" id="why-send">Send</button>
+        </div>
+      </form>
+    </section>
+
+    <p class="lede" style="margin:34px auto 0">If you ever want to come back, it will be here.</p>
 
     <div class="actions">
       <a class="btn primary big" href="https://chromewebstore.google.com/detail/bbfpkfifjmcebiobbmfhdgpnclegaedo" target="_blank" rel="noopener">Reinstall North</a>
-      <a href="suggest.html?from=uninstall">Tell me why you left</a>
     </div>
   </main>
   <script src="theme.js" defer></script>
+  <script src="goodbye.js" defer></script>
 </body>
 </html>
